@@ -1,0 +1,194 @@
+src/test/java/pnnh/mcfloatingbackpack/inventory/BackpackContentsRevisionTest.java
+  s_1caeb40d291982::t_4cead2448ec335 53-54
+src/main/resources/assets/mcfloatingbackpack/lang/en_us.json
+  s_1caeb40d291982::t_71a2c88b4a4652 384-395
+specs/069-oxygen-tank/tasks.md
+  s_1caeb40d291982::t_bc4314f4d3a663 1-31,33-41,49-61,69-81,86-98,104-116,120-128,132-222
+  s_1caeb40d291982::t_adee7eac75266b 32,42-48,62-68,82-85,99-103,117-119,129-131
+src/test/java/pnnh/mcfloatingbackpack/inventory/revision/DataRevisionTest.java
+  s_1caeb40d291982::t_a5a368b444e968 12,27
+  s_1caeb40d291982::t_3805c0cfd6fb61 11,26
+src/main/java/pnnh/mcfloatingbackpack/oxygen/OxygenPlanner.java
+  s_1caeb40d291982::t_24864605f8fc78 1-49,54-74
+  s_1caeb40d291982::t_d3697a9f338189 50-53
+src/test/java/pnnh/mcfloatingbackpack/resources/MobileCraftingWiringTest.java
+  s_1caeb40d291982::t_a5a368b444e968 103
+  s_1caeb40d291982::t_233697dae835c0 31
+src/main/java/pnnh/mcfloatingbackpack/MCFloatingBackpack.java
+  s_1caeb40d291982::t_f2174b940589a7 176-177
+specs/069-oxygen-tank/plan.md
+  s_1caeb40d291982::t_46a98ff5933520 2,4,6-8,10,17,19,21,23,25,27,29,31,33,35,37-40,51,53,58-62,72-76,106-107,109,111,115
+  s_1caeb40d291982::t_176416c59e274a 1,3,5,9,11-16,18,20,22,24,26,28,30,32,34,36,41-50,52,54-57,63-71,77-105,108,110,112-114,116
+specs/069-oxygen-tank/contracts/recipes-and-assets.md
+  s_1caeb40d291982::t_40d48927d4b074 1-72
+src/main/java/pnnh/mcfloatingbackpack/oxygen/OxygenOps.java
+  s_1caeb40d291982::t_07cfa0d30356b6 21
+  s_1caeb40d291982::t_8931a2e12d4286 1-20,22-34
+src/main/resources/data/mcfloatingbackpack/tags/item/never_trash.json
+  s_1caeb40d291982::t_caca8dc1d4e173 127-129
+src/main/java/pnnh/mcfloatingbackpack/network/BackpackNetwork.java
+  s_1caeb40d291982::t_f5ece00e240666 50
+src/main/java/pnnh/mcfloatingbackpack/inventory/revision/DataRevision.java
+  s_1caeb40d291982::t_ed12bb4ccb7222 10,15
+specs/069-oxygen-tank/DELIVERY.md
+  s_1caeb40d291982::t_726e67d6ed5439 6,8,10-22
+  s_1caeb40d291982::t_8026381aa27b02 1-5,7,9
+src/main/java/pnnh/mcfloatingbackpack/inventory/BackpackInventory.java
+  s_1caeb40d291982::t_8f3a170124b7be 392-413
+  s_1caeb40d291982::t_405908ac582828 478
+  s_1caeb40d291982::t_b742b263878f01 59-60
+  s_1caeb40d291982::t_3c16ae4f42eaef 505
+src/test/java/pnnh/mcfloatingbackpack/resources/JukeboxWiringTest.java
+  s_1caeb40d291982::t_a5a368b444e968 113
+  s_1caeb40d291982::t_02a1f93db8b3ff 111
+src/test/java/pnnh/mcfloatingbackpack/search/SearchTermsContractTest.java
+  s_1caeb40d291982::t_a5a368b444e968 112
+specs/069-oxygen-tank/checklists/requirements.md
+  s_1caeb40d291982::t_1a8552bcafa9c6 1-36
+src/test/java/pnnh/mcfloatingbackpack/resources/OxygenWiringTest.java
+  s_1caeb40d291982::t_521b902f2da0c5 1-90
+src/main/java/pnnh/mcfloatingbackpack/inventory/BackpackContents.java
+  s_1caeb40d291982::t_6ccb2deb3aa294 38-40,42,53,82-85,106,117-118,122,140,143,153,174,181,197,218,224,228,233
+src/test/java/pnnh/mcfloatingbackpack/resources/MobileFurnaceWiringTest.java
+  s_1caeb40d291982::t_a5a368b444e968 115
+  s_1caeb40d291982::t_eec74dd3ffc84c 33
+src/main/resources/assets/mcfloatingbackpack/models/item/oxygen_tank.json
+  s_1caeb40d291982::t_ab5d9883bcab2e 1-6
+src/main/resources/assets/mcfloatingbackpack/models/item/oxygen_pipe.json
+  s_1caeb40d291982::t_2bc262d60a99aa 1-6
+src/test/java/pnnh/mcfloatingbackpack/oxygen/OxygenCapacityTest.java
+  s_1caeb40d291982::t_302ea8f986c020 1-23
+docs/plan/oxygen-tank.md
+  s_1caeb40d291982::t_5120a6505b8643 1-2,4-65
+  s_1caeb40d291982::t_a8afcec77b18d1 3
+src/main/java/pnnh/mcfloatingbackpack/item/OxygenPipeItem.java
+  s_1caeb40d291982::t_f420d99436cea9 1-40
+src/main/java/pnnh/mcfloatingbackpack/oxygen/OxygenCooldowns.java
+  s_1caeb40d291982::t_e88629eca6c49b 1-26
+src/test/java/pnnh/mcfloatingbackpack/resources/LightWiringTest.java
+  s_1caeb40d291982::t_a5a368b444e968 107
+  s_1caeb40d291982::t_c457ba90148557 105
+docs/plan/README.md
+  s_1caeb40d291982::t_b95decab038a9d 18
+src/main/java/pnnh/mcfloatingbackpack/client/panel/FloatingPanelInput.java
+  s_1caeb40d291982::t_4d6bdb151e6c3e 430-441
+src/test/java/pnnh/mcfloatingbackpack/oxygen/OxygenPlannerTest.java
+  s_1caeb40d291982::t_73748184453efa 1-67
+specs/069-oxygen-tank/spec.md
+  s_1caeb40d291982::t_44d9dbd7f5e815 1-4,6-126
+  s_1caeb40d291982::t_c3759a0bd4e0df 5
+specs/069-oxygen-tank/data-model.md
+  s_1caeb40d291982::t_9d295b1bf570a4 1-105
+src/main/java/pnnh/mcfloatingbackpack/item/OxygenTankItem.java
+  s_1caeb40d291982::t_f7d29018bf3163 1-24
+src/test/java/pnnh/mcfloatingbackpack/oxygen/OxygenOpsTest.java
+  s_1caeb40d291982::t_975dd1cf122e93 1-40
+src/main/java/pnnh/mcfloatingbackpack/inventory/recipe/BackpackUpgradeRecipe.java
+  s_1caeb40d291982::t_088c08efbad702 92
+.specify/feature.json
+  s_1caeb40d291982::t_6e2b5c6fc2e084 2
+src/test/java/pnnh/mcfloatingbackpack/resources/QuickAccessWiringTest.java
+  s_1caeb40d291982::t_a5a368b444e968 34
+  s_1caeb40d291982::t_3bf44b4c5b6e30 30
+src/main/resources/data/mcfloatingbackpack/recipe/oxygen_pipe.json
+  s_1caeb40d291982::t_6b8a9fb101bdf8 1-24
+src/test/java/pnnh/mcfloatingbackpack/inventory/BackpackContentsOxygenCodecTest.java
+  s_1caeb40d291982::t_d5e20ba7fe7bb1 1-50
+src/test/java/pnnh/mcfloatingbackpack/resources/TankResourcesTest.java
+  s_1caeb40d291982::t_78e53f42df28b8 79,81-84,87-90,93-96
+src/main/resources/data/mcfloatingbackpack/recipe/oxygen_tank.json
+  s_1caeb40d291982::t_c4460aefe92de5 1-21
+src/main/java/pnnh/mcfloatingbackpack/oxygen/OxygenNotices.java
+  s_1caeb40d291982::t_67831298e0372e 1-38
+src/main/java/pnnh/mcfloatingbackpack/oxygen/OxygenActions.java
+  s_1caeb40d291982::t_4bba5b0627b39b 1-101
+src/main/java/pnnh/mcfloatingbackpack/oxygen/OxygenCapacity.java
+  s_1caeb40d291982::t_f4ee479486d82e 1-25
+src/main/java/pnnh/mcfloatingbackpack/client/oxygen/OxygenPipeDecorator.java
+  s_1caeb40d291982::t_7979dfc323bb18 1-40,42-74
+  s_1caeb40d291982::t_2bfca9e5082ad3 41
+src/test/java/pnnh/mcfloatingbackpack/resources/SnapshotCapacityWiringTest.java
+  s_1caeb40d291982::t_a5a368b444e968 63
+  s_1caeb40d291982::t_f451fcacb242c2 55
+README.md
+  s_1caeb40d291982::t_d007d8f9ed945e 42
+src/main/java/pnnh/mcfloatingbackpack/oxygen/OxygenBar.java
+  s_1caeb40d291982::t_c76065d5c2d7cd 1-3,6-8,11-34
+  s_1caeb40d291982::t_30145658a5a081 4-5,9-10
+src/main/resources/assets/mcfloatingbackpack/lang/zh_cn.json
+  s_1caeb40d291982::t_71a2c88b4a4652 384-395
+specs/069-oxygen-tank/research.md
+  s_1caeb40d291982::t_1542a4ddafa193 1-67
+src/test/java/pnnh/mcfloatingbackpack/resources/PipeWiringTest.java
+  s_1caeb40d291982::t_a5a368b444e968 239,247,249
+  s_1caeb40d291982::t_ff15b89b764749 237
+src/main/java/pnnh/mcfloatingbackpack/client/ClientSetup.java
+  s_1caeb40d291982::t_c141cf7cdc5fd1 35-37
+  s_1caeb40d291982::t_c6751046c8ea5c 11,16,21
+src/main/java/pnnh/mcfloatingbackpack/item/ModItems.java
+  s_1caeb40d291982::t_9100d26f59c9cf 85-92
+  s_1caeb40d291982::t_62d1a0b893d10c 124-125
+src/test/java/pnnh/mcfloatingbackpack/oxygen/OxygenBarTest.java
+  s_1caeb40d291982::t_00470c3beeb844 1-9,12-14,17-20,22-25,34-35
+  s_1caeb40d291982::t_9e8e3594e6bf15 10-11,15-16,21,26-33
+src/test/java/pnnh/mcfloatingbackpack/resources/TankWiringTest.java
+  s_1caeb40d291982::t_a29653cfd61b80 27,31-32
+  s_1caeb40d291982::t_a5a368b444e968 66
+  s_1caeb40d291982::t_eb9ac1c625777f 54
+  s_1caeb40d291982::t_4cead2448ec335 56
+  s_1caeb40d291982::t_f24a06b68741c6 68
+src/main/java/pnnh/mcfloatingbackpack/network/BackpackClickPayload.java
+  s_1caeb40d291982::t_ebba9f4b4588df 342-355
+specs/069-oxygen-tank/contracts/pipe-and-tank.md
+  s_1caeb40d291982::t_9756b6adb06cd2 1-61
+specs/069-oxygen-tank/quickstart.md
+  s_1caeb40d291982::t_f6892f2f258285 1-47
+README_CN.md
+  s_1caeb40d291982::t_18db06904724cd 42
+src/test/java/pnnh/mcfloatingbackpack/resources/OxygenResourcesTest.java
+  s_1caeb40d291982::t_c34d0dc3086106 1-89
+src/test/java/pnnh/mcfloatingbackpack/resources/AllWiringTest.java
+  s_1caeb40d291982::t_b13f7ce7e008cc 97
+src/test/java/pnnh/mcfloatingbackpack/resources/BackpackSortWiringTest.java
+  s_1caeb40d291982::t_4c37db5f377772 28
+src/test/java/pnnh/mcfloatingbackpack/resources/CategoryExtensionUiResourcesTest.java
+  s_1caeb40d291982::t_413c7e990b11d5 125
+src/test/java/pnnh/mcfloatingbackpack/resources/CombinedWiringTest.java
+  s_1caeb40d291982::t_736de58a32bce6 76
+src/test/java/pnnh/mcfloatingbackpack/resources/DowngradeProtectionResourcesTest.java
+  s_1caeb40d291982::t_150950d9649859 132
+src/test/java/pnnh/mcfloatingbackpack/resources/GreyCellWiringTest.java
+  s_1caeb40d291982::t_e2054ede3ce989 86
+src/test/java/pnnh/mcfloatingbackpack/resources/IntegratedTerminalsWiringTest.java
+  s_1caeb40d291982::t_78da4173fc116a 98
+src/test/java/pnnh/mcfloatingbackpack/resources/ItemTooltipWiringTest.java
+  s_1caeb40d291982::t_aaa28b1013e828 87
+src/test/java/pnnh/mcfloatingbackpack/resources/NetworkTakeWiringTest.java
+  s_1caeb40d291982::t_48bfd68788780c 77
+src/test/java/pnnh/mcfloatingbackpack/resources/SearchPrefixResourcesTest.java
+  s_1caeb40d291982::t_4d6a6cf8b17ee1 104
+src/test/java/pnnh/mcfloatingbackpack/resources/SearchResourcesTest.java
+  s_1caeb40d291982::t_eba1c85e1768ad 108
+src/test/java/pnnh/mcfloatingbackpack/resources/ServerCompatWiringTest.java
+  s_1caeb40d291982::t_22103be11671fa 154
+src/test/java/pnnh/mcfloatingbackpack/resources/VersionCheckResourcesTest.java
+  s_1caeb40d291982::t_477db446aa8585 70
+src/test/java/pnnh/mcfloatingbackpack/worldmarker/WorldMarkerWiringTest.java
+  s_1caeb40d291982::t_a91e57f9fab254 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cfa56fb313236176c6a73d2416af406a4e0c3f3e",
+  "prompts": {},
+  "sessions": {
+    "s_1caeb40d291982": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "68097caf-4617-4b3c-9350-0226aba4589f",
+        "model": "default"
+      },
+      "human_author": "larry <xspanni@gmail.com>"
+    }
+  }
+}
