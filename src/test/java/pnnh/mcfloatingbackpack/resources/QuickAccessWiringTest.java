@@ -27,11 +27,11 @@ class QuickAccessWiringTest {
     void theProtocolGainedTheTwoPayloadsAndTheRevisionIsSeven() throws IOException {
         String network = read(SRC.resolve("network/BackpackNetwork.java"));
         assertTrue(network.contains("event.registrar(MCFloatingBackpack.MOD_ID).versioned(\"1\").optional()"));
-        assertTrue(network.contains("event.registrar(MCFloatingBackpack.MOD_ID).versioned(\"25\")"));
+        assertTrue(network.contains("event.registrar(MCFloatingBackpack.MOD_ID).versioned(\"26\")"));
         assertFalse(network.contains("versioned(\"24\")"));
         assertTrue(network.indexOf("QuickSwapPayload::handleServer") < network.indexOf("QuickSwapResultPayload::handleClient"));
         String revision = read(SRC.resolve("inventory/revision/DataRevision.java"));
-        assertTrue(revision.contains("CURRENT = 8;"));
+        assertTrue(revision.contains("CURRENT = 9;"));
         assertTrue(revision.contains("7 added the quick access item"));
         assertTrue(revision.contains("8 added the iron, gold, diamond and netherite quick access items"));
     }

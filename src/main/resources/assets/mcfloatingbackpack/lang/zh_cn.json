@@ -381,5 +381,16 @@
   "gui.mcfloatingbackpack.combined.all.from": "来自 %s（%s）",
   "message.mcfloatingbackpack.combined.flushed": "手里的物品已放回背包或物品栏，放不下的落在了脚下",
   "gui.mcfloatingbackpack.tools_active_only": "移动工具只对主背包生效",
-  "tooltip.mcfloatingbackpack.combined": "连接你身上不高于它自身档位的浮动背包。穿戴后按联合背包键打开"
+  "tooltip.mcfloatingbackpack.combined": "连接你身上不高于它自身档位的浮动背包。穿戴后按联合背包键打开",
+  "item.mcfloatingbackpack.oxygen_tank": "氧气罐",
+  "item.mcfloatingbackpack.oxygen_pipe": "氧气管",
+  "item.mcfloatingbackpack.oxygen_tank.tooltip": "把空气次数存在按 B 打开的背包里；容量跟背包档位走",
+  "item.mcfloatingbackpack.oxygen_pipe.tooltip": "右键：非水下灌气，水下补气泡",
+  "message.mcfloatingbackpack.limit.oxygen_tank": "这个背包底部区已经有氧气罐了",
+  "message.mcfloatingbackpack.oxygen.no_backpack": "没有找到浮动背包",
+  "message.mcfloatingbackpack.oxygen.backpack_protected": "这个背包是更新版本保存的，暂时不能用",
+  "message.mcfloatingbackpack.oxygen.no_tank": "背包底部区里没有氧气罐",
+  "message.mcfloatingbackpack.oxygen.full": "氧气已满",
+  "message.mcfloatingbackpack.oxygen.empty": "没有氧气了",
+  "message.mcfloatingbackpack.oxygen.air_full": "不需要补气"
 }

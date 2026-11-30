@@ -109,7 +109,7 @@ class SearchTermsContractTest {
         String toml = read(Path.of("src/main/templates/META-INF/neoforge.mods.toml"));
         assertFalse(toml.contains("search"), "no dependency or entry was added for the search terms API");
         String network = read(Path.of("src/main/java/pnnh/mcfloatingbackpack/network/BackpackNetwork.java"));
-        assertTrue(network.contains("\"25\""), "the protocol is 25 (067 added the quick-access swap; 065 added the combined backpack's two packets)");
+        assertTrue(network.contains("\"26\""), "the protocol is 26 (067 added the quick-access swap; 065 added the combined backpack's two packets)");
     }
 
     @Test

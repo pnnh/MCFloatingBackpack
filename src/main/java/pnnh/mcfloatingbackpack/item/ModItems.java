@@ -82,6 +82,14 @@ public final class ModItems {
     /** 049: the pipes (water, oil, lava), in the order of {@link PipeKind}; ids are {@code <liquid>_pipe}. */
     public static final Map<PipeKind, DeferredHolder<Item, PipeItem>> PIPES = registerPipes();
 
+    /** 069: oxygen tank; air charges live on the backpack. */
+    public static final DeferredHolder<Item, OxygenTankItem> OXYGEN_TANK =
+            ITEMS.register("oxygen_tank", () -> new OxygenTankItem(new Item.Properties()));
+
+    /** 069: oxygen pipe; fills or spends air charges of the B-key backpack. */
+    public static final DeferredHolder<Item, OxygenPipeItem> OXYGEN_PIPE =
+            ITEMS.register("oxygen_pipe", () -> new OxygenPipeItem(new Item.Properties()));
+
     /** 065: the combined backpacks, one for each tier, in the order of the tiers; ids are {@code <tier>_combined_backpack}. */
     public static final Map<BackpackTier, DeferredHolder<Item, CombinedBackpackItem>> COMBINED_BACKPACKS = registerCombinedBackpacks();
 
@@ -113,6 +121,8 @@ public final class ModItems {
                                 for (DeferredHolder<Item, PipeItem> pipe : PIPES.values()) {
                                     output.accept(pipe.get());
                                 }
+                                output.accept(OXYGEN_TANK.get());
+                                output.accept(OXYGEN_PIPE.get());
                                 for (DeferredHolder<Item, CategoryExtensionItem> extension : CATEGORY_EXTENSIONS.values()) {
                                     output.accept(extension.get());
                                 }

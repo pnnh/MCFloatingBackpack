@@ -24,11 +24,12 @@ class TankWiringTest {
     @Test
     void theLiquidsAreAnOptionalStoredFieldAndTheLastThingOnTheWire() throws IOException {
         String contents = read(SRC.resolve("inventory/BackpackContents.java"));
-        assertTrue(contents.contains("FluidStore fluids,\n        int dataRevision"), "the new component sits before the revision");
+        assertTrue(contents.contains("FluidStore fluids,\n        int oxygen,\n        int dataRevision"), "liquids sit before oxygen and the revision");
         assertTrue(contents.contains(".optionalFieldOf(\"fluids\", FluidStore.EMPTY)"), "an older backpack has no field and reads as empty");
         int rows = contents.indexOf("ExtensionRowsCodecs.STREAM_CODEC.encode(buf, contents.rows());");
         int fluids = contents.indexOf("FluidStoreCodecs.STREAM_CODEC.encode(buf, contents.fluids());");
-        assertTrue(rows > 0 && fluids > rows, "after the rows, last on the wire");
+        int oxygen = contents.indexOf("ByteBufCodecs.VAR_INT.encode(buf, contents.oxygen());");
+        assertTrue(rows > 0 && fluids > rows && oxygen > fluids, "rows, then liquids, then oxygen on the wire");
         assertTrue(contents.contains("FluidStoreCodecs.STREAM_CODEC.decode(buf)"));
     }
 
@@ -50,9 +51,9 @@ class TankWiringTest {
     void theInventoryCarriesTheLiquidsThroughLoadAndSave() throws IOException {
         String inventory = read(SRC.resolve("inventory/BackpackInventory.java"));
         assertTrue(inventory.contains("inventory.setFluids(fitted.fluids());"));
-        assertTrue(inventory.contains("reconciledRows(), fluids, baseCapacity)"));
+        assertTrue(inventory.contains("reconciledRows(), fluids, oxygen, baseCapacity)"));
         String recipe = read(SRC.resolve("inventory/recipe/BackpackUpgradeRecipe.java"));
-        assertTrue(recipe.contains("current.rows(), current.fluids(), capacity)"), "upgrading a backpack keeps its liquids");
+        assertTrue(recipe.contains("current.rows(), current.fluids(), current.oxygen(), capacity)"), "upgrading a backpack keeps its liquids");
     }
 
     @Test
@@ -62,9 +63,9 @@ class TankWiringTest {
 
     @Test
     void theDataRevisionIsFiveSince054AndTheProtocolIs20() throws IOException {
-        assertTrue(read(SRC.resolve("inventory/revision/DataRevision.java")).contains("CURRENT = 8;")); // 051 raised it from 2 (048 introduced 2)
+        assertTrue(read(SRC.resolve("inventory/revision/DataRevision.java")).contains("CURRENT = 9;")); // 051 raised it from 2 (048 introduced 2)
         String network = read(SRC.resolve("network/BackpackNetwork.java"));
-        assertTrue(network.contains("event.registrar(MCFloatingBackpack.MOD_ID).versioned(\"25\")"));
+        assertTrue(network.contains("event.registrar(MCFloatingBackpack.MOD_ID).versioned(\"26\")"));
         assertTrue(network.contains("registrar.playToClient(\n                BackpackFluidsPayload.TYPE,"), "a server-to-client packet");
         assertTrue(network.contains("BackpackFluidsPayload::handleClient"));
     }

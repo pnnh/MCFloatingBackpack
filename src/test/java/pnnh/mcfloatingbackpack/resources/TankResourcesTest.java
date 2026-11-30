@@ -76,14 +76,24 @@ class TankResourcesTest {
 
     @Test
     void thereAreNoTankFilesForTheOtherNames() throws IOException {
+        // 069: oxygen_tank is not a liquid tank; exclude it from the 048 count
         try (var stream = Files.list(ASSETS.resolve("models/item"))) {
-            assertEquals(12, stream.filter(p -> p.getFileName().toString().endsWith("_tank.json")).count());
+            assertEquals(12, stream.filter(p -> {
+                String name = p.getFileName().toString();
+                return name.endsWith("_tank.json") && !name.equals("oxygen_tank.json");
+            }).count());
         }
         try (var stream = Files.list(DATA.resolve("recipe"))) {
-            assertEquals(12, stream.filter(p -> p.getFileName().toString().endsWith("_tank.json")).count());
+            assertEquals(12, stream.filter(p -> {
+                String name = p.getFileName().toString();
+                return name.endsWith("_tank.json") && !name.equals("oxygen_tank.json");
+            }).count());
         }
         try (var stream = Files.list(ASSETS.resolve("textures/item"))) {
-            assertEquals(12, stream.filter(p -> p.getFileName().toString().endsWith("_tank.png")).count());
+            assertEquals(12, stream.filter(p -> {
+                String name = p.getFileName().toString();
+                return name.endsWith("_tank.png") && !name.equals("oxygen_tank.png");
+            }).count());
         }
     }
 

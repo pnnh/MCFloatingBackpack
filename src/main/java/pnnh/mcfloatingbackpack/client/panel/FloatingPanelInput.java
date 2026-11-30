@@ -427,6 +427,18 @@ public final class FloatingPanelInput {
             FloatingPanelEvents.chat(minecraft, Component.translatable("message.mcfloatingbackpack.limit.quick_access"));
             return true;
         }
+        // 069: the bottom area takes one oxygen tank
+        if (pnnh.mcfloatingbackpack.inventory.ToolSingleRules.check(
+                        PanelArea.BOTTOM,
+                        area,
+                        held,
+                        slotIndex,
+                        view.toolStacks(area),
+                        stack -> stack.is(ModItems.OXYGEN_TANK.get()))
+                != pnnh.mcfloatingbackpack.inventory.ToolSingleRules.Verdict.OK) {
+            FloatingPanelEvents.chat(minecraft, Component.translatable("message.mcfloatingbackpack.limit.oxygen_tank"));
+            return true;
+        }
         // 052: a light in the bottom area only shines through LambDynamicLights, which the player installs themselves: say so once.
         if (area == PanelArea.BOTTOM
                 && pnnh.mcfloatingbackpack.light.LightTags.isLight(held)

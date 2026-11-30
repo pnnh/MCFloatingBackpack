@@ -8,14 +8,17 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 import pnnh.mcfloatingbackpack.MCFloatingBackpack;
+import pnnh.mcfloatingbackpack.client.oxygen.OxygenPipeDecorator;
 import pnnh.mcfloatingbackpack.compat.accessories.AccessoriesClientCompat;
 import pnnh.mcfloatingbackpack.compat.ConfigFileWatch;
 import pnnh.mcfloatingbackpack.client.panel.search.ItemFacts;
 import pnnh.mcfloatingbackpack.client.render.BackpackRenderEvents;
+import pnnh.mcfloatingbackpack.item.ModItems;
 import pnnh.mcfloatingbackpack.search.SearchTerms;
 
 /**
@@ -29,6 +32,9 @@ public final class ClientSetup {
     public static void register(IEventBus modEventBus, ModContainer modContainer) {
         MCFloatingBackpack.LOGGER.info("MCFloatingBackpack client setup");
         modEventBus.addListener(FloatingBackpackKeys::registerKeys);
+        // 069: oxygen level bar on the pipe in the inventory / hotbar
+        modEventBus.addListener((RegisterItemDecorationsEvent event) ->
+                event.register(ModItems.OXYGEN_PIPE.get(), OxygenPipeDecorator.INSTANCE));
         // 034: Accessories draws a default look for an item it has no renderer for; ours draws nothing (the backpack is drawn by our own
         // layer). Accessories keeps the registered renderers until its first resource reload, so they are registered here, in the setup.
         modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {

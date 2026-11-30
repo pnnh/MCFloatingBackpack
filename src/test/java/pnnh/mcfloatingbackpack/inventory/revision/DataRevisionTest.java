@@ -8,8 +8,8 @@ import org.junit.jupiter.api.Test;
 
 class DataRevisionTest {
     @Test
-    void theCurrentRevisionIsEightSince068AddedTheHigherQuickAccessItems() {
-        assertEquals(8, DataRevision.CURRENT);
+    void theCurrentRevisionIsNineSince069AddedOxygen() {
+        assertEquals(9, DataRevision.CURRENT);
     }
 
     @Test
@@ -23,7 +23,8 @@ class DataRevisionTest {
         assertFalse(DataRevision.isNewer(6));
         assertFalse(DataRevision.isNewer(7));
         assertFalse(DataRevision.isNewer(8));
-        assertTrue(DataRevision.isNewer(9));
+        assertFalse(DataRevision.isNewer(9));
+        assertTrue(DataRevision.isNewer(10));
         assertTrue(DataRevision.isNewer(99));
     }
 

@@ -56,6 +56,8 @@ public final class BackpackInventory {
     private PickupBlacklist pickupBlacklist = PickupBlacklist.EMPTY;
     /** 048: what the backpack holds of each liquid; it stays when a tank is taken out. */
     private FluidStore fluids = FluidStore.EMPTY;
+    /** 069: air charges; they stay when the oxygen tank is taken out. */
+    private int oxygen = 0;
 
     public BackpackInventory(int capacity) {
         int size = Math.max(1, Math.min(MAX_TIER_CAPACITY, capacity));
@@ -387,6 +389,28 @@ public final class BackpackInventory {
         this.fluids = fluids == null ? FluidStore.EMPTY : fluids;
     }
 
+    /** 069: how many air charges the backpack holds. */
+    public int oxygen() {
+        return oxygen;
+    }
+
+    public void setOxygen(int oxygen) {
+        this.oxygen = Math.max(0, oxygen);
+    }
+
+    /**
+     * 069: whether the bottom area holds an oxygen tank (the only place that makes the oxygen pipe work). Looks at the whole
+     * stored list, not at the cells the panel currently shows.
+     */
+    public boolean hasOxygenTank() {
+        for (int i = 0; i < size(PanelArea.BOTTOM); i++) {
+            if (getStackInSlot(PanelArea.BOTTOM, i).is(ModItems.OXYGEN_TANK.get())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** 048: the tier of this backpack, or {@code null} if its capacity is not one of the tiers'. */
     public BackpackTier tier() {
         return BackpackTier.byCapacity(baseCapacity);
@@ -451,6 +475,7 @@ public final class BackpackInventory {
         inventory.setTrash(fitted.trash());
         inventory.setPickupBlacklist(fitted.pickupBlacklist());
         inventory.setFluids(fitted.fluids());
+        inventory.setOxygen(fitted.oxygen());
         for (PanelArea area : PanelArea.values()) {
             if (!area.isTool()) {
                 continue;
@@ -477,7 +502,7 @@ public final class BackpackInventory {
         // looks as if a newer version had saved it).
         Integer stamp = pnnh.mcfloatingbackpack.version.VersionDebug.stampRevisionOverride();
         return BackpackContents.fit(
-                        list, getCursor().copy(), toolContents(), tags, trash, pickupBlacklist, reconciledRows(), fluids, baseCapacity)
+                        list, getCursor().copy(), toolContents(), tags, trash, pickupBlacklist, reconciledRows(), fluids, oxygen, baseCapacity)
                 .withDataRevision(stamp != null ? stamp : pnnh.mcfloatingbackpack.inventory.revision.DataRevision.CURRENT);
     }
 

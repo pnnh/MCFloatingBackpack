@@ -234,9 +234,9 @@ class PipeWiringTest {
     @Test
     void thereAreStillNoNewPacketsAndTheProtocolIsStill19() throws IOException {
         String network = read(SRC.resolve("network/BackpackNetwork.java"));
-        assertTrue(network.contains("versioned(\"25\")"));
+        assertTrue(network.contains("versioned(\"26\")"));
         assertFalse(network.contains("Pipe"));
-        assertTrue(read(SRC.resolve("inventory/revision/DataRevision.java")).contains("CURRENT = 8;")); // 051 raised it from 2
+        assertTrue(read(SRC.resolve("inventory/revision/DataRevision.java")).contains("CURRENT = 9;")); // 051 raised it from 2
     }
 
     // ---- what was not touched ----
@@ -244,9 +244,9 @@ class PipeWiringTest {
     @Test
     void nothingNewWasAddedToTheNetworkTheDataOrTheBuildOutsideTheDevRuntime() throws IOException {
         String network = read(SRC.resolve("network/BackpackNetwork.java"));
-        assertTrue(network.contains("event.registrar(MCFloatingBackpack.MOD_ID).versioned(\"25\")"), "the protocol is 25 since 067");
+        assertTrue(network.contains("event.registrar(MCFloatingBackpack.MOD_ID).versioned(\"26\")"), "the protocol is 26 since 067");
         assertFalse(network.contains("Pipe"), "no pipe packet");
-        assertTrue(read(SRC.resolve("inventory/revision/DataRevision.java")).contains("CURRENT = 8;"), "the data revision is 7 since 067 (049 itself left it at 2)");
+        assertTrue(read(SRC.resolve("inventory/revision/DataRevision.java")).contains("CURRENT = 9;"), "the data revision is 7 since 067 (049 itself left it at 2)");
         String gradle = read(Path.of("build.gradle"));
         assertTrue(gradle.contains("localRuntime \"maven.modrinth:pneumaticcraft-repressurized:8.2.24\""));
         assertFalse(gradle.contains("compileOnly \"maven.modrinth:pneumaticcraft"), "the pipes only know the oil by its tag");

@@ -173,6 +173,8 @@ public class MCFloatingBackpack {
                 SERVER_MAIN_HAND.forget(player.getUUID());
                 // 049: the pipes' cooldowns
                 pnnh.mcfloatingbackpack.pipe.PipeCooldowns.forget(player.getUUID());
+                // 069: the oxygen pipe's notice cooldown
+                pnnh.mcfloatingbackpack.oxygen.OxygenCooldowns.forget(player.getUUID());
                 // 066: the "all" tab's cursor goes back into the player's backpacks or inventory before the player is saved
                 pnnh.mcfloatingbackpack.inventory.combined.CombinedSessions.flush(player);
                 BackpackGate.forget(player.getUUID());

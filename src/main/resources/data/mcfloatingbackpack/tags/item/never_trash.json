@@ -124,6 +124,8 @@
     "mcfloatingbackpack:oil_pipe",
     "mcfloatingbackpack:lava_pipe",
     "mcfloatingbackpack:milk_pipe",
-    "mcfloatingbackpack:honey_pipe"
+    "mcfloatingbackpack:honey_pipe",
+    "mcfloatingbackpack:oxygen_tank",
+    "mcfloatingbackpack:oxygen_pipe"
   ]
 }

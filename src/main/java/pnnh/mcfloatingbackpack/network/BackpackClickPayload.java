@@ -339,6 +339,20 @@ public record BackpackClickPayload(
                     BackpackNetwork.sendSlotUpdate(serverPlayer, ref, area, slot);
                     return;
                 }
+                // 069: the bottom area takes one oxygen tank
+                if (pnnh.mcfloatingbackpack.inventory.ToolSingleRules.check(
+                                PanelArea.BOTTOM,
+                                area,
+                                held,
+                                slot,
+                                inventory.toolStacks(area),
+                                stack -> stack.is(ModItems.OXYGEN_TANK.get()))
+                        != pnnh.mcfloatingbackpack.inventory.ToolSingleRules.Verdict.OK) {
+                    serverPlayer.displayClientMessage(
+                            Component.translatable("message.mcfloatingbackpack.limit.oxygen_tank"), true);
+                    BackpackNetwork.sendSlotUpdate(serverPlayer, ref, area, slot);
+                    return;
+                }
             }
         }
 
