@@ -1,0 +1,81 @@
+specs/070-multi-worn-slots/tasks.md
+  s_1caeb40d291982::t_dd79f433fb67a2 30,40-42,56-59,73-78,92-93,103-106
+  s_1caeb40d291982::t_930c3742074c3c 1-29,31-39,43-55,60-72,79-91,94-102,107-175
+src/main/java/pnnh/mcfloatingbackpack/inventory/worn/SlotLimit.java
+  s_1caeb40d291982::t_cecd8dea84cc46 4-7,17-18
+specs/070-multi-worn-slots/data-model.md
+  s_1caeb40d291982::t_6a5ea6bf055741 1-37
+src/main/java/pnnh/mcfloatingbackpack/compat/curios/CuriosCompat.java
+  s_1caeb40d291982::t_92078aa4a6b6ce 24-25,37-38
+  s_1caeb40d291982::t_7191abbe011c8e 39
+.specify/feature.json
+  s_1caeb40d291982::t_b40cc0d3022e4b 2
+docs/plan/README.md
+  s_1caeb40d291982::t_837d307a5fa852 19
+specs/070-multi-worn-slots/contracts/resolve-unchanged.md
+  s_1caeb40d291982::t_73331754818a16 1-22
+src/main/java/pnnh/mcfloatingbackpack/compat/accessories/AccessoriesCompat.java
+  s_1caeb40d291982::t_c6aeaefa41d7b5 29-31,43-44
+  s_1caeb40d291982::t_cbfffbedd1e4dd 45
+src/main/java/pnnh/mcfloatingbackpack/compat/accessories/BackpackAccessory.java
+  s_1caeb40d291982::t_ad768c6fabd1a9 9-14,16-17,27
+src/test/java/pnnh/mcfloatingbackpack/resources/WornSlotsWiringTest.java
+  s_1caeb40d291982::t_db36dd5c8fde39 77-78,81-97,99,102-103,106,108,113,117-143
+specs/061-worn-backpack-slots/contracts/sources-and-limit.md
+  s_1caeb40d291982::t_eaef1cfdd3ee22 17-18
+specs/069-oxygen-tank/DELIVERY.md
+  s_1caeb40d291982::t_9004db37277829 11,13,15-34,42
+src/main/java/pnnh/mcfloatingbackpack/compat/accessories/CombinedAccessory.java
+  s_1caeb40d291982::t_8bf870ea91eeae 1-52
+specs/070-multi-worn-slots/research.md
+  s_1caeb40d291982::t_5ae1dcc9486f70 1-40
+src/main/java/pnnh/mcfloatingbackpack/compat/curios/BackpackCurioItem.java
+  s_1caeb40d291982::t_4d9e1a8cc323bf 9-10,13,18
+specs/070-multi-worn-slots/DELIVERY.md
+  s_1caeb40d291982::t_23a97eec9ad2a2 12,14,16,18-36,42
+  s_1caeb40d291982::t_878c2091679d2a 8,10-11,17,37-41
+  s_1caeb40d291982::t_90ee7c26bfd493 1-7,9,13,15
+specs/061-worn-backpack-slots/spec.md
+  s_1caeb40d291982::t_96e910b526c576 7
+specs/070-multi-worn-slots/quickstart.md
+  s_1caeb40d291982::t_74fd5678cc2263 1-33
+specs/070-multi-worn-slots/checklists/requirements.md
+  s_1caeb40d291982::t_14d6e9f6be0e3b 1-35
+README.md
+  s_1caeb40d291982::t_8a7f768f82b587 45
+specs/070-multi-worn-slots/spec.md
+  s_1caeb40d291982::t_6ab0f3be458195 5
+  s_1caeb40d291982::t_795134d8e6e2f2 1-4,6-96
+specs/061-worn-backpack-slots/DELIVERY.md
+  s_1caeb40d291982::t_1422e57052a6c4 5-6
+docs/plan/multi-worn-slots.md
+  s_1caeb40d291982::t_e23bc62ee9c35a 1-2,4-29
+  s_1caeb40d291982::t_96a94d6eb630c2 3
+src/test/java/pnnh/mcfloatingbackpack/inventory/worn/SlotLimitTest.java
+  s_1caeb40d291982::t_f5076d765c563e 8-11
+specs/070-multi-worn-slots/plan.md
+  s_1caeb40d291982::t_b7788ee0a3a10a 1,3,5,9,11,13-15,17,19,21,23,25,27,29,31,33,35-36,40-49,51,53-56,62-70,76-93,96,98,100-102,104
+  s_1caeb40d291982::t_1ac016754da0ea 2,4,6-8,10,12,16,18,20,22,24,26,28,30,32,34,37-39,50,52,57-61,71-75,94-95,97,99,103
+src/main/java/pnnh/mcfloatingbackpack/compat/curios/CombinedCurioItem.java
+  s_1caeb40d291982::t_728f6ca6d22b71 1-57
+README_CN.md
+  s_1caeb40d291982::t_df73fbe99b9cba 45
+specs/070-multi-worn-slots/contracts/equip-limits.md
+  s_1caeb40d291982::t_6fa424c54eaff0 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2b8c628afb7f9f3e12a7f0731ae28d78fe5b16d5",
+  "prompts": {},
+  "sessions": {
+    "s_1caeb40d291982": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "68097caf-4617-4b3c-9350-0226aba4589f",
+        "model": "default"
+      },
+      "human_author": "larry <xspanni@gmail.com>"
+    }
+  }
+}
