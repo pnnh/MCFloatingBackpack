@@ -21,8 +21,8 @@ public final class CuriosCompat {
     }
 
     /**
-     * 061: tells Curios that a floating backpack goes into a slot type only if no other is there (see {@link BackpackCurioItem}). Both sides
-     * run it, from the common setup, once the items exist; Curios reads what is registered here when an item's capability is first asked for.
+     * 061 / 070: registers Curios behaviour for floating and combined backpacks once the items exist. Floating packs may share a slot type
+     * ({@link BackpackCurioItem}); combined packs stay one per type ({@link CombinedCurioItem}). Both sides run it from common setup.
      */
     public static void registerCurios() {
         for (net.minecraft.world.item.Item item : new net.minecraft.world.item.Item[] {
@@ -33,6 +33,9 @@ public final class CuriosCompat {
             pnnh.mcfloatingbackpack.item.ModItems.NETHERITE_FLOATING_BACKPACK.get()
         }) {
             top.theillusivec4.curios.api.CuriosApi.registerCurio(item, new BackpackCurioItem());
+        }
+        for (var holder : pnnh.mcfloatingbackpack.item.ModItems.COMBINED_BACKPACKS.values()) {
+            top.theillusivec4.curios.api.CuriosApi.registerCurio(holder.get(), new CombinedCurioItem());
         }
     }
 }

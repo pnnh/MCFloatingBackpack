@@ -74,26 +74,72 @@ class WornSlotsWiringTest {
     }
 
     @Test
-    void oneBackpackToASlotTypeIsAskedWhenAStackIsPutInAndNeverCleanedUpAfterwards() throws IOException {
+    void floatingBackpacksMayShareASlotTypeAndAreNeverCleanedUpAfterwards() throws IOException {
+        // 070: floating canEquip always allows; 061's SlotLimit no longer applies here
         String curio = read("compat/curios/BackpackCurioItem.java");
         assertTrue(curio.contains("public boolean canEquip(SlotContext context, ItemStack stack)"));
-        assertTrue(curio.contains("SlotLimit.allows(others, true)"));
-        assertTrue(curio.contains("context.cosmetic()"), "the cosmetic slots are not counted");
-        assertTrue(curio.contains("slot != context.index()"), "the slot the stack goes into is not counted");
+        assertTrue(curio.contains("return true;"));
+        assertFalse(curio.contains("SlotLimit.allows"), "070: floating packs are not limited by SlotLimit");
+        assertFalse(curio.contains("FloatingBackpackItem.isBackpack"), "070: no counting loop over other floating packs");
         assertFalse(curio.contains("boolean canEquipFromUse("), "a right click must not equip a backpack (the default is false)");
         String accessory = read("compat/accessories/BackpackAccessory.java");
         assertTrue(accessory.contains("public boolean canEquip(ItemStack stack, SlotReference reference)"));
-        assertTrue(accessory.contains("SlotLimit.allows(others, true)"));
-        assertTrue(accessory.contains("slot != reference.slot()"));
+        assertTrue(accessory.contains("return true;"));
+        assertFalse(accessory.contains("SlotLimit.allows"));
+        assertFalse(accessory.contains("FloatingBackpackItem.isBackpack"));
         assertTrue(accessory.contains("public boolean canEquipFromUse(ItemStack stack, SlotReference reference) {\n        return false;"), "036 is unchanged");
-        // only while the compatibility is at FULL, on the side of the entity
+        assertFalse(curio.contains("setStackInSlot") || accessory.contains("setItem("));
+    }
+
+    @Test
+    void combinedBackpacksStayOnePerSlotTypeWhenPutIn() throws IOException {
+        String curio = read("compat/curios/CombinedCurioItem.java");
+        assertTrue(curio.contains("public boolean canEquip(SlotContext context, ItemStack stack)"));
+        assertTrue(curio.contains("SlotLimit.allows(others, true)"));
+        assertTrue(curio.contains("CombinedBackpackItem.isCombined"));
+        assertTrue(curio.contains("context.cosmetic()"), "the cosmetic slots are not counted");
+        assertTrue(curio.contains("slot != context.index()"), "the slot the stack goes into is not counted");
+        assertFalse(curio.contains("boolean canEquipFromUse("), "default canEquipFromUse stays false");
+        String accessory = read("compat/accessories/CombinedAccessory.java");
+        assertTrue(accessory.contains("public boolean canEquip(ItemStack stack, SlotReference reference)"));
+        assertTrue(accessory.contains("SlotLimit.allows(others, true)"));
+        assertTrue(accessory.contains("CombinedBackpackItem.isCombined"));
+        assertTrue(accessory.contains("slot != reference.slot()"));
+        assertTrue(accessory.contains("public boolean canEquipFromUse(ItemStack stack, SlotReference reference) {\n        return false;"));
         for (String text : new String[] {curio, accessory}) {
             assertTrue(text.contains("isClientSide()") && text.contains("CompatConfig.policy().specificAdaptation(")
                     && text.contains("ServerCompatLevels.specificAdaptation("));
             assertTrue(text.contains("catch (RuntimeException e) {\n            return true;"), "whatever goes wrong allows the stack");
+            assertFalse(text.contains("FloatingBackpackItem.isBackpack"), "floating packs do not fill the combined quota");
         }
-        // the limit is a question when putting in, not a sweep: nothing ticks and nothing is removed
         assertFalse(curio.contains("setStackInSlot") || accessory.contains("setItem("));
+    }
+
+    @Test
+    void combinedTiersAreRegisteredBesideFloatingOnes() throws IOException {
+        String curios = read("compat/curios/CuriosCompat.java");
+        assertTrue(curios.contains("COMBINED_BACKPACKS"));
+        assertTrue(curios.contains("new CombinedCurioItem()"));
+        assertTrue(curios.contains("CuriosApi.registerCurio(item, new BackpackCurioItem())"));
+        String accessories = read("compat/accessories/AccessoriesCompat.java");
+        assertTrue(accessories.contains("COMBINED_BACKPACKS"));
+        assertTrue(accessories.contains("new CombinedAccessory()"));
+        assertTrue(accessories.contains("AccessoriesAPI.registerAccessory(item, new BackpackAccessory())"));
+    }
+
+    @Test
+    void resolveAndMemberCapAndProtocolStayUnchanged() throws IOException {
+        String members = read("inventory/combined/CombinedMembers.java");
+        assertTrue(members.contains("public static final int MAX_MEMBERS = 16"));
+        String worn = read("inventory/worn/WornBackpacks.java");
+        assertTrue(worn.contains("resolvePlayer") || worn.contains("firstWorn") || worn.contains("allWorn"),
+                "worn lookup helpers remain");
+        String ref = read("inventory/BackpackRef.java");
+        assertTrue(ref.contains("resolve"), "BackpackRef.resolve remains");
+        String revision = read("inventory/revision/DataRevision.java");
+        assertTrue(revision.contains("public static final int CURRENT = 9"), "070 must not bump revision");
+        String network = read("network/BackpackNetwork.java");
+        assertTrue(network.contains("versioned(\"26\")"), "070 must not bump protocol");
     }
 
     @Test

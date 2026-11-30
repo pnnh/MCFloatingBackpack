@@ -5,7 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-/** 061: one floating backpack in each slot type of an accessory mod. */
+/**
+ * 061 / 070: SlotLimit algorithm (070 callers: combined backpack canEquip — at most one combined per slot type). Floating backpacks no
+ * longer call this.
+ */
 class SlotLimitTest {
     @Test
     void anEmptyTypeTakesOne() {

@@ -14,6 +14,8 @@
 
 ## 每类一只
 
+> **勘误（070）**：浮动背包不再受本节限制；`SlotLimit` 现由联合背包 `CombinedCurioItem` / `CombinedAccessory` 调用。详见 [070 contracts/equip-limits.md](../../070-multi-worn-slots/contracts/equip-limits.md)。以下保留 061 原文供对照。
+
 纯逻辑 `inventory/worn/SlotLimit`：
 
 ```java

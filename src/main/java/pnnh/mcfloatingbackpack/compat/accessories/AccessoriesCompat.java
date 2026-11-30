@@ -26,8 +26,9 @@ public final class AccessoriesCompat {
     }
 
     /**
-     * 036: tells Accessories that a backpack is not equipped by a right click (see {@link BackpackAccessory}). Both sides run it,
-     * from the common setup, once the items exist.
+     * 036 / 070: tells Accessories that floating and combined backpacks are not equipped by a right click, and that combined packs stay
+     * one per slot type ({@link CombinedAccessory}). Floating packs may share a type ({@link BackpackAccessory}). Both sides run it from
+     * common setup once the items exist.
      */
     public static void registerAccessories() {
         for (Item item : new Item[] {
@@ -38,6 +39,9 @@ public final class AccessoriesCompat {
             ModItems.NETHERITE_FLOATING_BACKPACK.get()
         }) {
             AccessoriesAPI.registerAccessory(item, new BackpackAccessory());
+        }
+        for (var holder : ModItems.COMBINED_BACKPACKS.values()) {
+            AccessoriesAPI.registerAccessory(holder.get(), new CombinedAccessory());
         }
     }
 }
