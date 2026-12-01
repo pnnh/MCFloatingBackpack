@@ -2,6 +2,8 @@
 
 011 的网络包（`BackpackQuickTransferPayload`）和客户端手势契约**不变**，见 `specs/011-ctrl-quick-transfer/contracts/quick-transfer.md`。本契约只描述服务端处理 `TO_INVENTORY`（"转出"）方向时多出来的步骤。
 
+> **【071 修订】**：面板 → 打开的容器时，源类型带 `keep` 的格同样跳过；容器 → 面板不拦。见 `specs/071-keep-tag/`。
+
 ## 1. 服务端流程（`handleServer` 的 `TO_INVENTORY` 分支）
 
 011 的公共校验不变（背包有效、光标为空、`QuickTransferRequest.validate`）。通过之后，对包里的每个背包下标（按包内顺序）：

@@ -125,6 +125,22 @@ public final class AllContext {
         return new AllSlotAccess<>(all.addressing(), members);
     }
 
+    /**
+     * 071: whether Ctrl quick-transfer out should skip this flat cell, using that member backpack's own tags (not the combined item's).
+     */
+    public boolean keepBlocksQuickOut(int flat, ItemStack stack) {
+        AllAddressing.Cell cell = all.addressing().locate(flat);
+        if (cell == null || stack == null || stack.isEmpty()) {
+            return false;
+        }
+        BackpackInventory inventory = inventory(cell.member());
+        if (inventory == null) {
+            return false;
+        }
+        return pnnh.mcfloatingbackpack.inventory.tags.KeepTransfer.blocksQuickOut(
+                inventory.tags().tagsOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())));
+    }
+
     private final class MemberSlots implements SlotAccess<ItemStack> {
         private final int member;
 

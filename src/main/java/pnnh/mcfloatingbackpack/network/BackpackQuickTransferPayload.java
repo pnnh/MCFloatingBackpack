@@ -34,6 +34,8 @@ import pnnh.mcfloatingbackpack.inventory.combined.AllRequestRules;
 import pnnh.mcfloatingbackpack.inventory.combined.BackpackSlots;
 import pnnh.mcfloatingbackpack.inventory.combined.PanelTargets;
 import pnnh.mcfloatingbackpack.inventory.combined.SlotAccess;
+import pnnh.mcfloatingbackpack.inventory.tags.ItemTags;
+import pnnh.mcfloatingbackpack.inventory.tags.KeepTransfer;
 
 /**
  * Client request to quick-transfer stacks between the player's inventory (indices 0-35) and the
@@ -158,7 +160,8 @@ public record BackpackQuickTransferPayload(byte direction, int[] slots, int epoc
             pnnh.mcfloatingbackpack.inventory.nesting.BackpackNesting.tell(
                     player, inventoryToBackpack(player.getInventory(), context::insertIntoMain, payload.slots(), -1));
         } else {
-            backpackOut(player, context.slots(), payload.slots());
+            // 071: each flat cell uses that member backpack's own tags
+            backpackOut(player, context.slots(), payload.slots(), context::keepBlocksQuickOut);
         }
         context.finish();
         player.containerMenu.broadcastChanges();
@@ -222,13 +225,25 @@ public record BackpackQuickTransferPayload(byte direction, int[] slots, int epoc
      * backpack.
      */
     static void backpackOut(ServerPlayer player, BackpackInventory backpack, int[] sources) {
-        backpackOut(player, new BackpackSlots(backpack), sources);
+        // 071: skip item types tagged keep on this backpack
+        backpackOut(player, new BackpackSlots(backpack), sources, (index, stack) -> keepBlocks(backpack.tags(), stack));
     }
 
     /** 066: the same out of any list of cells (a backpack's main area, or the flat grid of the "all" tab). */
     static void backpackOut(ServerPlayer player, SlotAccess<ItemStack> backpack, int[] sources) {
+        backpackOut(player, backpack, sources, (index, stack) -> false);
+    }
+
+    /**
+     * @param skipKeep 071: when true for a source cell, that cell is left alone (Ctrl out skipped); inbound is unaffected
+     */
+    static void backpackOut(
+            ServerPlayer player,
+            SlotAccess<ItemStack> backpack,
+            int[] sources,
+            java.util.function.BiPredicate<Integer, ItemStack> skipKeep) {
         if (!ContainerMenuAccess.hasOpenContainer(player)) {
-            backpackToInventory(player.getInventory(), backpack, sources);
+            backpackToInventory(player.getInventory(), backpack, sources, skipKeep);
             return;
         }
         if (!ServerCompatDenials.allows(player, player.containerMenu, Action.DELIVER_TO_CONTAINER)) {
@@ -237,7 +252,7 @@ public record BackpackQuickTransferPayload(byte direction, int[] slots, int epoc
         ContainerMenuAccess menu = new ContainerMenuAccess(player);
         for (int index : sources) {
             ItemStack stack = backpack.get(index);
-            if (stack.isEmpty()) {
+            if (stack.isEmpty() || skipKeep.test(index, stack)) {
                 continue;
             }
             // 058: a mod whose network is not made of slots (Integrated Terminals) may take the stack by its own way; when none does, the
@@ -282,19 +297,36 @@ public record BackpackQuickTransferPayload(byte direction, int[] slots, int epoc
      * on purpose: {@code Inventory.add} discards what does not fit for players with infinite materials.
      */
     static void backpackToInventory(Inventory inventory, BackpackInventory backpack, int[] sources) {
-        backpackToInventory(inventory, new BackpackSlots(backpack), sources);
+        backpackToInventory(inventory, new BackpackSlots(backpack), sources, (index, stack) -> keepBlocks(backpack.tags(), stack));
     }
 
     static void backpackToInventory(Inventory inventory, SlotAccess<ItemStack> backpack, int[] sources) {
+        backpackToInventory(inventory, backpack, sources, (index, stack) -> false);
+    }
+
+    static void backpackToInventory(
+            Inventory inventory,
+            SlotAccess<ItemStack> backpack,
+            int[] sources,
+            java.util.function.BiPredicate<Integer, ItemStack> skipKeep) {
         int[] targets = ascending(QuickTransferRequest.INVENTORY_SLOTS);
         for (int index : sources) {
             ItemStack stack = backpack.get(index);
-            if (stack.isEmpty()) {
+            if (stack.isEmpty() || skipKeep.test(index, stack)) {
                 continue;
             }
             ItemStack rest = QuickTransferLogic.moveInto(
                     ItemStackTransferOps.INSTANCE, stack, targets, inventory::getItem, (s, i) -> inventory.setItem(i, s));
             backpack.set(index, rest);
         }
+    }
+
+    /** 071: whether this stack's item type carries {@link KeepTransfer#TAG} in {@code tags}. */
+    static boolean keepBlocks(ItemTags tags, ItemStack stack) {
+        if (stack.isEmpty() || tags == null) {
+            return false;
+        }
+        return KeepTransfer.blocksQuickOut(
+                tags.tagsOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())));
     }
 }

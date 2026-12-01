@@ -1,5 +1,7 @@
 # Contract: 快速转移（网络包 + 手势）
 
+> **【071 修订】**：`TO_INVENTORY` / 面板转出时，源物品类型若在背包 `ItemTags` 上带有预设 `keep`，该格静默跳过；`TO_BACKPACK` 不拦。协议字段与版本不变。见 `specs/071-keep-tag/`。
+
 ## 1. 网络包 `BackpackQuickTransferPayload`（客户端 → 服务端）
 
 注册在 `BackpackNetwork`，协议版本 `"3"` → `"4"`（新增包必须升版本）。

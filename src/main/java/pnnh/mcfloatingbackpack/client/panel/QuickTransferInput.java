@@ -11,6 +11,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -23,6 +24,8 @@ import pnnh.mcfloatingbackpack.client.panel.QuickTransferGesture.Side;
 import pnnh.mcfloatingbackpack.compat.ContainerScreenCompat;
 import pnnh.mcfloatingbackpack.client.panel.trash.TrashPanelInput;
 import pnnh.mcfloatingbackpack.inventory.QuickTransferRequest.Direction;
+import pnnh.mcfloatingbackpack.inventory.tags.ItemTags;
+import pnnh.mcfloatingbackpack.inventory.tags.KeepTransfer;
 import pnnh.mcfloatingbackpack.inventory.trash.TrashRequest;
 import pnnh.mcfloatingbackpack.network.BackpackQuickTransferPayload;
 import pnnh.mcfloatingbackpack.network.BackpackNetworkTakePayload;
@@ -54,7 +57,8 @@ public final class QuickTransferInput {
         if (!Screen.hasControlDown() || Screen.hasShiftDown() || !cursorIsEmpty(minecraft.screen)) {
             return false;
         }
-        boolean hasItem = !ClientBackpackView.get().getStackInSlot(backpackIndex).isEmpty();
+        // 071: keep-tagged types still swallow the Ctrl press but do not count as a transferable stack
+        boolean hasItem = panelHasTransferable(backpackIndex);
         start(minecraft, new Hit(Side.PANEL, backpackIndex, hasItem), mouseX, mouseY);
         return true;
     }
@@ -178,7 +182,7 @@ public final class QuickTransferInput {
             if (index < 0 || index >= view.slotCount()) {
                 return null;
             }
-            return new Hit(Side.PANEL, index, !view.getStackInSlot(index).isEmpty());
+            return new Hit(Side.PANEL, index, panelHasTransferable(index));
         }
         Screen screen = Minecraft.getInstance().screen;
         return supports(screen) ? screenSlotAt((AbstractContainerScreen<?>) screen, x, y) : null;
@@ -257,7 +261,12 @@ public final class QuickTransferInput {
                 case TRASH -> trash.add(hit.index());
                 case INVENTORY -> inventory.add(hit.index());
                 case CONTAINER -> container.add(hit.index());
-                case PANEL -> panel.add(hit.index());
+                // 071: keep is skipped again here so a drag that started on an empty cell never ships a keep cell
+                case PANEL -> {
+                    if (panelHasTransferable(hit.index())) {
+                        panel.add(hit.index());
+                    }
+                }
             }
         }
         if (!inventory.isEmpty()) {
@@ -278,5 +287,28 @@ public final class QuickTransferInput {
 
     private static int[] toArray(List<Integer> list) {
         return list.stream().mapToInt(Integer::intValue).toArray();
+    }
+
+    /**
+     * 071: a panel cell has a stack that Ctrl may move out. Empty cells and types tagged {@link KeepTransfer#TAG} on the owning backpack
+     * (the open view, or the member under that flat cell on the "all" tab) are not transferable.
+     */
+    private static boolean panelHasTransferable(int index) {
+        ItemStack stack = ClientBackpackView.get().getStackInSlot(index);
+        if (stack.isEmpty()) {
+            return false;
+        }
+        ItemTags tags = panelTagsFor(index);
+        return !KeepTransfer.blocksQuickOut(
+                tags.tagsOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())));
+    }
+
+    private static ItemTags panelTagsFor(int index) {
+        if (pnnh.mcfloatingbackpack.client.panel.combined.ClientCombinedState.get().isAllSelected()) {
+            pnnh.mcfloatingbackpack.client.panel.combined.ClientCombinedView.Slice slice =
+                    pnnh.mcfloatingbackpack.client.panel.combined.ClientCombinedView.get().sliceOfFlat(index);
+            return slice == null ? ItemTags.EMPTY : slice.tags();
+        }
+        return ClientBackpackView.get().tags();
     }
 }

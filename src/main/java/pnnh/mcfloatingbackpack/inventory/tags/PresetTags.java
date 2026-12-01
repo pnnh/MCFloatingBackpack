@@ -16,7 +16,9 @@ public final class PresetTags {
                     // 051: the other category ids that were not presets yet ("plant" already was)
                     "building", "natural", "decor", "mobdrop", "storage", "transport", "enchant", "meat",
                     // 067: not a category. A type carrying it is listed by the quick-access grid.
-                    "quick");
+                    "quick",
+                    // 071: not a category. A type carrying it is skipped by Ctrl quick-transfer out of the panel.
+                    "keep");
 
     private PresetTags() {
     }

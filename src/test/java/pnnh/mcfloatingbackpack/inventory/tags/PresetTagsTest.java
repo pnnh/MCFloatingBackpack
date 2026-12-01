@@ -11,11 +11,11 @@ import org.junit.jupiter.api.Test;
 
 class PresetTagsTest {
     @Test
-    void theTwentyTwoPresetsInOrder() {
+    void theTwentyThreePresetsInOrder() {
         assertEquals(
                 List.of("stone", "wood", "food", "ore", "trash", "tool", "weapon", "armor", "plant", "redstone",
                         "crop", "potion", "disc", "building", "natural", "decor", "mobdrop", "storage", "transport", "enchant",
-                        "meat", "quick"),
+                        "meat", "quick", "keep"),
                 PresetTags.ids());
     }
 

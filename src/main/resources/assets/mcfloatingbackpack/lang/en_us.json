@@ -46,6 +46,7 @@
   "tag.mcfloatingbackpack.preset.enchant": "enchanting",
   "tag.mcfloatingbackpack.preset.meat": "meat & fish",
   "tag.mcfloatingbackpack.preset.quick": "Quick",
+  "tag.mcfloatingbackpack.preset.keep": "Keep",
   "message.mcfloatingbackpack.panel_off": "The floating panel is turned off for %s screens in the config",
   "mcfloatingbackpack.configuration.title": "Floating Backpack Settings",
   "mcfloatingbackpack.configuration.section.mcfloatingbackpack.client.toml": "Client settings",

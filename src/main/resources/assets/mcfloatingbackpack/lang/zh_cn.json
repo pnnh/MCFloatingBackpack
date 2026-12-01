@@ -46,6 +46,7 @@
   "tag.mcfloatingbackpack.preset.enchant": "附魔与书",
   "tag.mcfloatingbackpack.preset.meat": "肉与鱼",
   "tag.mcfloatingbackpack.preset.quick": "快捷",
+  "tag.mcfloatingbackpack.preset.keep": "保留",
   "message.mcfloatingbackpack.panel_off": "配置里已关闭浮动面板在 %s 的界面上显示",
   "mcfloatingbackpack.configuration.title": "浮动背包设置",
   "mcfloatingbackpack.configuration.section.mcfloatingbackpack.client.toml": "客户端设置",
