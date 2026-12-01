@@ -1,0 +1,87 @@
+specs/071-keep-tag/DELIVERY.md
+  s_1caeb40d291982::t_8b7e0e5a826132 1-14,16-21
+  s_1caeb40d291982::t_3c62c996d26389 15
+src/test/java/pnnh/mcfloatingbackpack/inventory/tags/KeepTransferTest.java
+  s_1caeb40d291982::t_0fe3af3d701d16 1-24
+specs/071-keep-tag/quickstart.md
+  s_1caeb40d291982::t_8d10456c69e5fb 1-6
+specs/018-tag-manager/spec.md
+  s_1caeb40d291982::t_e2f55d2f2fc8f6 232
+src/main/java/pnnh/mcfloatingbackpack/inventory/tags/PresetTags.java
+  s_1caeb40d291982::t_34444019094705 19-21
+src/test/java/pnnh/mcfloatingbackpack/resources/KeepTransferWiringTest.java
+  s_1caeb40d291982::t_935853b078a436 1-44,50-52
+  s_1caeb40d291982::t_23c2c7272d0f7c 45-49
+specs/071-keep-tag/contracts/keep-tag.md
+  s_1caeb40d291982::t_fc1933698ee583 1-19
+src/main/resources/assets/mcfloatingbackpack/lang/en_us.json
+  s_1caeb40d291982::t_6a84604ca18939 49
+src/main/java/pnnh/mcfloatingbackpack/network/BackpackQuickTransferPayload.java
+  s_1caeb40d291982::t_2717b2bb612d9f 228-229,234-244,246,255,300,304-311,315,323-331
+  s_1caeb40d291982::t_62a99f8d50b50e 163-164
+  s_1caeb40d291982::t_e995832b60ca9d 37-38
+specs/011-ctrl-quick-transfer/DELIVERY.md
+  s_1caeb40d291982::t_1153d97c77d428 72
+specs/011-ctrl-quick-transfer/contracts/quick-transfer.md
+  s_1caeb40d291982::t_83dc5aa14d5026 3-4
+docs/plan/keep-tag.md
+  s_1caeb40d291982::t_729976033bcebb 1-5
+src/main/java/pnnh/mcfloatingbackpack/client/panel/QuickTransferInput.java
+  s_1caeb40d291982::t_15b4748f16a391 291-313
+  s_1caeb40d291982::t_d43df7cfed5a36 27-28
+  s_1caeb40d291982::t_fc64f97d070561 14
+  s_1caeb40d291982::t_91d218a31efc9e 264-269
+  s_1caeb40d291982::t_8b3bf823c7e8f1 60-61
+  s_1caeb40d291982::t_cde0d89134b6f2 185
+specs/011-ctrl-quick-transfer/spec.md
+  s_1caeb40d291982::t_62fc128c4930b4 9-10
+specs/012-ctrl-transfer-to-open-container/spec.md
+  s_1caeb40d291982::t_9168fb5ba96644 9-10
+specs/012-ctrl-transfer-to-open-container/contracts/open-container-delivery.md
+  s_1caeb40d291982::t_6f3b6fa70a8ee4 5-6
+specs/071-keep-tag/tasks.md
+  s_1caeb40d291982::t_d118826d460440 1-7
+src/test/java/pnnh/mcfloatingbackpack/inventory/tags/PresetTagsTest.java
+  s_1caeb40d291982::t_05eacb3e086e13 14,18
+specs/071-keep-tag/plan.md
+  s_1caeb40d291982::t_239dc25bf69f5c 1-33
+specs/012-ctrl-transfer-to-open-container/DELIVERY.md
+  s_1caeb40d291982::t_a9b6bd0bf8ea4b 73-75
+specs/071-keep-tag/spec.md
+  s_1caeb40d291982::t_6228e9f1efd815 1-46
+README.md
+  s_1caeb40d291982::t_72d94cd44aa849 44
+src/main/resources/assets/mcfloatingbackpack/lang/zh_cn.json
+  s_1caeb40d291982::t_3c950d442ac68d 49
+specs/071-keep-tag/checklists/requirements.md
+  s_1caeb40d291982::t_c970d716ffb8b9 1-7
+.specify/feature.json
+  s_1caeb40d291982::t_c9bb2ab596404a 2
+README_CN.md
+  s_1caeb40d291982::t_6eb063f646e155 44
+src/main/java/pnnh/mcfloatingbackpack/inventory/tags/KeepTransfer.java
+  s_1caeb40d291982::t_41e6be09b6bf03 1-20
+src/main/java/pnnh/mcfloatingbackpack/inventory/combined/AllContext.java
+  s_1caeb40d291982::t_35c5154fef1af8 128-139,142-143
+  s_1caeb40d291982::t_caabe6fed67ab0 140-141
+src/test/java/pnnh/mcfloatingbackpack/resources/ExtensionTagsResourcesTest.java
+  s_1caeb40d291982::t_2e7970d3692e88 151
+docs/plan/README.md
+  s_1caeb40d291982::t_7d25dd0acfb56b 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cc0b30a471999d6f6e44b948750db3f1afd55c5e",
+  "prompts": {},
+  "sessions": {
+    "s_1caeb40d291982": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "68097caf-4617-4b3c-9350-0226aba4589f",
+        "model": "default"
+      },
+      "human_author": "larry <xspanni@gmail.com>"
+    }
+  }
+}
