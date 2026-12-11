@@ -1,0 +1,20 @@
+.github/release-notes/v0.3.0.md
+  h_6465a203f88bd5 1-41
+README.md
+  h_6465a203f88bd5 12
+README_CN.md
+  h_6465a203f88bd5 12
+gradle.properties
+  h_6465a203f88bd5 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "14648883a3c922912a442c5c7dcf604b6febd518",
+  "prompts": {},
+  "humans": {
+    "h_6465a203f88bd5": {
+      "author": "larry <xspanni@gmail.com>"
+    }
+  }
+}
