@@ -1,0 +1,18 @@
+specs/067-quick-access-grid/DELIVERY.md
+  h_6465a203f88bd5 32-43
+specs/069-oxygen-tank/DELIVERY.md
+  h_6465a203f88bd5 23-25,27-32,44
+specs/071-keep-tag/DELIVERY.md
+  h_6465a203f88bd5 16-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "79ea9b4e95e4de7e881cc4b3e8a0f843d0ffe038",
+  "prompts": {},
+  "humans": {
+    "h_6465a203f88bd5": {
+      "author": "larry <xspanni@gmail.com>"
+    }
+  }
+}
